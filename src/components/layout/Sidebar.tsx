@@ -3,7 +3,7 @@ import { NavLink } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { 
   Home, Building2, CircleDollarSign, Users, MessageCircle, 
-  Bell, FileText, Settings, HelpCircle, Calendar
+  Bell, FileText, Settings, HelpCircle, Calendar, Video, BookOpen
 } from 'lucide-react';
 
 interface SidebarItemProps {
@@ -36,30 +36,33 @@ export const Sidebar: React.FC = () => {
   if (!user) return null;
   
   const entrepreneurItems = [
-    { to: '/dashboard/entrepreneur', icon: <Home size={20} />, text: 'Dashboard' },
-    { to: '/profile/entrepreneur/' + user.id, icon: <Building2 size={20} />, text: 'My Startup' },
-    { to: '/investors', icon: <CircleDollarSign size={20} />, text: 'Find Investors' },
-    { to: '/calendar', icon: <Calendar size={20} />, text: 'Calendar' },
-    { to: '/messages', icon: <MessageCircle size={20} />, text: 'Messages' },
-    { to: '/notifications', icon: <Bell size={20} />, text: 'Notifications' },
-    { to: '/documents', icon: <FileText size={20} />, text: 'Documents' },
+    { to: '/dashboard/entrepreneur',          icon: <Home size={20} />,            text: 'Dashboard'      },
+    { to: '/profile/entrepreneur/' + user.id, icon: <Building2 size={20} />,       text: 'My Startup'     },
+    { to: '/investors',                       icon: <CircleDollarSign size={20} />, text: 'Find Investors' },
+    { to: '/calendar',                        icon: <Calendar size={20} />,         text: 'Calendar'       },
+    { to: '/videocall',                       icon: <Video size={20} />,            text: 'Video Calls'    },
+    { to: '/document-chamber',                icon: <BookOpen size={20} />,         text: 'Documents'      },
+    { to: '/messages',                        icon: <MessageCircle size={20} />,    text: 'Messages'       },
+    { to: '/notifications',                   icon: <Bell size={20} />,             text: 'Notifications'  },
   ];
   
   const investorItems = [
-    { to: '/dashboard/investor', icon: <Home size={20} />, text: 'Dashboard' },
-    { to: '/profile/investor/' + user.id, icon: <CircleDollarSign size={20} />, text: 'My Portfolio' },
-    { to: '/entrepreneurs', icon: <Users size={20} />, text: 'Find Startups' },
-    { to: '/calendar', icon: <Calendar size={20} />, text: 'Calendar' },
-    { to: '/messages', icon: <MessageCircle size={20} />, text: 'Messages' },
-    { to: '/notifications', icon: <Bell size={20} />, text: 'Notifications' },
-    { to: '/deals', icon: <FileText size={20} />, text: 'Deals' },
+    { to: '/dashboard/investor',              icon: <Home size={20} />,            text: 'Dashboard'      },
+    { to: '/profile/investor/' + user.id,     icon: <CircleDollarSign size={20} />, text: 'My Portfolio'   },
+    { to: '/entrepreneurs',                   icon: <Users size={20} />,            text: 'Find Startups'  },
+    { to: '/calendar',                        icon: <Calendar size={20} />,         text: 'Calendar'       },
+    { to: '/videocall',                       icon: <Video size={20} />,            text: 'Video Calls'    },
+    { to: '/document-chamber',                icon: <BookOpen size={20} />,         text: 'Documents'      },
+    { to: '/messages',                        icon: <MessageCircle size={20} />,    text: 'Messages'       },
+    { to: '/notifications',                   icon: <Bell size={20} />,             text: 'Notifications'  },
+    { to: '/deals',                           icon: <FileText size={20} />,         text: 'Deals'          },
   ];
   
   const sidebarItems = user.role === 'entrepreneur' ? entrepreneurItems : investorItems;
   
   const commonItems = [
-    { to: '/settings', icon: <Settings size={20} />, text: 'Settings' },
-    { to: '/help', icon: <HelpCircle size={20} />, text: 'Help & Support' },
+    { to: '/settings', icon: <Settings size={20} />,   text: 'Settings'       },
+    { to: '/help',     icon: <HelpCircle size={20} />, text: 'Help & Support' },
   ];
   
   return (

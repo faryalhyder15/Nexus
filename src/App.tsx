@@ -30,8 +30,12 @@ import { DealsPage } from './pages/deals/DealsPage';
 // Chat Pages
 import { ChatPage } from './pages/chat/ChatPage';
 
-// Calendar
+// Week 1 - Calendar
 import MeetingCalendar from './components/calendar/Calendar';
+
+// Week 2 - Video Call & Document Chamber
+import VideoCallPage from './pages/videocall/VideoCallPage';
+import DocumentChamber from './pages/documents/DocumentChamber';
 
 function App() {
   return (
@@ -98,6 +102,16 @@ function App() {
             <Route index element={<MeetingCalendar />} />
           </Route>
           
+          {/* Week 2 - Video Call */}
+          <Route path="/videocall" element={<DashboardLayout />}>
+            <Route index element={<VideoCallPage />} />
+          </Route>
+
+          {/* Week 2 - Document Chamber */}
+          <Route path="/document-chamber" element={<DashboardLayout />}>
+            <Route index element={<DocumentChamber />} />
+          </Route>
+
           {/* Redirect root to login */}
           <Route path="/" element={<Navigate to="/login" replace />} />
           
