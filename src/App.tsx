@@ -30,6 +30,9 @@ import { DealsPage } from './pages/deals/DealsPage';
 // Chat Pages
 import { ChatPage } from './pages/chat/ChatPage';
 
+// Calendar
+import MeetingCalendar from './components/calendar/Calendar';
+
 function App() {
   return (
     <AuthProvider>
@@ -83,11 +86,16 @@ function App() {
           <Route path="/deals" element={<DashboardLayout />}>
             <Route index element={<DealsPage />} />
           </Route>
-          
+
           {/* Chat Routes */}
           <Route path="/chat" element={<DashboardLayout />}>
             <Route index element={<ChatPage />} />
             <Route path=":userId" element={<ChatPage />} />
+          </Route>
+
+          {/* Calendar Route */}
+          <Route path="/calendar" element={<DashboardLayout />}>
+            <Route index element={<MeetingCalendar />} />
           </Route>
           
           {/* Redirect root to login */}
