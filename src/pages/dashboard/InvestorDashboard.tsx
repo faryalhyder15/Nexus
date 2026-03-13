@@ -4,7 +4,6 @@ import { Users, PieChart, Filter, Search, PlusCircle, Wallet } from 'lucide-reac
 import { Button } from '../../components/ui/Button';
 import { Card, CardBody, CardHeader } from '../../components/ui/Card';
 import { Input } from '../../components/ui/Input';
-import { Badge } from '../../components/ui/Badge';
 import { EntrepreneurCard } from '../../components/entrepreneur/EntrepreneurCard';
 import { WalletBalanceWidget } from '../../components/dashboard/WalletBalanceWidget';
 import { GuidedTour, TourTriggerButton } from '../../components/ui/Guidedtour';
@@ -48,7 +47,6 @@ export const InvestorDashboard: React.FC = () => {
           <p className="text-gray-600">Find and connect with promising entrepreneurs</p>
         </div>
         <div className="flex gap-2">
-          {/* ── Week 3: Quick link to payments ── */}
           <Link to="/payments">
             <Button variant="outline" leftIcon={<Wallet size={16} />}>Wallet</Button>
           </Link>
@@ -74,14 +72,18 @@ export const InvestorDashboard: React.FC = () => {
             <Filter size={18} className="text-gray-500" />
             <span className="text-sm font-medium text-gray-700">Filter:</span>
             {industries.map(industry => (
-              <Badge
+              // ── plain span instead of Badge to support onClick ──
+              <span
                 key={industry}
-                variant={selectedIndustries.includes(industry) ? 'primary' : 'gray'}
-                className="cursor-pointer"
                 onClick={() => toggleIndustry(industry)}
+                className={`cursor-pointer px-2 py-1 rounded-full text-xs font-medium transition-colors ${
+                  selectedIndustries.includes(industry)
+                    ? 'bg-primary-100 text-primary-700'
+                    : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                }`}
               >
                 {industry}
-              </Badge>
+              </span>
             ))}
           </div>
         </div>
@@ -89,7 +91,6 @@ export const InvestorDashboard: React.FC = () => {
 
       {/* Stats + Wallet row */}
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-4">
-        {/* Stats */}
         <Card className="bg-primary-50 border border-primary-100">
           <CardBody>
             <div className="flex items-center">
@@ -134,7 +135,6 @@ export const InvestorDashboard: React.FC = () => {
           </CardBody>
         </Card>
 
-        {/* ── Week 3: Wallet mini card ── */}
         <Link to="/payments" className="block">
           <Card className="bg-primary-900 border-0 h-full hover:bg-primary-800 transition-colors cursor-pointer">
             <CardBody>
@@ -154,7 +154,6 @@ export const InvestorDashboard: React.FC = () => {
 
       {/* Main: Startups + Wallet Widget */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Entrepreneurs grid */}
         <div className="lg:col-span-2">
           <Card>
             <CardHeader>
@@ -180,13 +179,12 @@ export const InvestorDashboard: React.FC = () => {
           </Card>
         </div>
 
-        {/* ── Week 3: Wallet Widget ── */}
         <div>
           <WalletBalanceWidget />
         </div>
       </div>
 
-      {/* ── Week 3: Guided Tour ── */}
+      {/* Guided Tour */}
       <TourTriggerButton onClick={() => setTourOpen(true)} />
       <GuidedTour isOpen={tourOpen} onClose={() => setTourOpen(false)} />
     </div>

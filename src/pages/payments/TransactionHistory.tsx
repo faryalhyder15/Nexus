@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Search, Filter, ArrowDownLeft, ArrowUpRight, RefreshCw, Handshake } from 'lucide-react';
 import { Card, CardBody, CardHeader } from '../../components/ui/Card';
 import { Input } from '../../components/ui/Input';
-import { Transaction, TransactionType, TransactionStatus } from '../../data/mockPaymentData';
+import { TransactionType, TransactionStatus } from '../../data/mockPaymentData';
 import { useWallet } from '../../context/WalletContext';
 
 const fmt = (n: number) =>

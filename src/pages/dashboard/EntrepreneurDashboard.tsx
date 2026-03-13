@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { Users, Bell, Calendar, TrendingUp, AlertCircle, PlusCircle, Clock, ArrowRight, Wallet } from 'lucide-react';
+import { Users, Bell, Calendar, TrendingUp, AlertCircle, PlusCircle, Clock, ArrowRight } from 'lucide-react';
 import { Button } from '../../components/ui/Button';
 import { Card, CardBody, CardHeader } from '../../components/ui/Card';
 import { Badge } from '../../components/ui/Badge';
@@ -14,7 +14,6 @@ import { getRequestsForEntrepreneur } from '../../data/collaborationRequests';
 import { investors } from '../../data/users';
 import useEvents, { CalendarEvent } from '../../hooks/useEvents';
 
-// ── Helper ────────────────────────────────────────────────────────────────────
 function formatDisplay(iso: string): string {
   return new Date(iso).toLocaleDateString('en-US', {
     weekday: 'short', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit',
@@ -29,7 +28,6 @@ function daysUntil(iso: string): string {
   return `In ${days} days`;
 }
 
-// ── Component ──────────────────────────────────────────────────────────────────
 export const EntrepreneurDashboard: React.FC = () => {
   const { user } = useAuth();
   const [collaborationRequests, setCollaborationRequests] = useState<CollaborationRequest[]>([]);
@@ -119,15 +117,15 @@ export const EntrepreneurDashboard: React.FC = () => {
           </CardBody>
         </Card>
 
-        <Card className="bg-success-50 border border-success-100">
+        <Card className="bg-green-50 border border-green-100">
           <CardBody>
             <div className="flex items-center">
               <div className="p-3 bg-green-100 rounded-full mr-4">
-                <TrendingUp size={20} className="text-success-700" />
+                <TrendingUp size={20} className="text-green-700" />
               </div>
               <div>
-                <p className="text-sm font-medium text-success-700">Profile Views</p>
-                <h3 className="text-xl font-semibold text-success-900">24</h3>
+                <p className="text-sm font-medium text-green-700">Profile Views</p>
+                <h3 className="text-xl font-semibold text-green-900">24</h3>
               </div>
             </div>
           </CardBody>
@@ -135,7 +133,6 @@ export const EntrepreneurDashboard: React.FC = () => {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Left: collaboration requests + meetings */}
         <div className="lg:col-span-2 space-y-4">
           <Card>
             <CardHeader className="flex justify-between items-center">
@@ -167,7 +164,6 @@ export const EntrepreneurDashboard: React.FC = () => {
             </CardBody>
           </Card>
 
-          {/* Upcoming Confirmed Meetings */}
           <Card>
             <CardHeader className="flex justify-between items-center">
               <h2 className="text-lg font-medium text-gray-900">Upcoming Meetings</h2>
@@ -215,9 +211,7 @@ export const EntrepreneurDashboard: React.FC = () => {
           </Card>
         </div>
 
-        {/* Right: wallet widget + investors + pending meetings */}
         <div className="space-y-4">
-          {/* ── Week 3: Wallet Widget ── */}
           <WalletBalanceWidget />
 
           <Card>
@@ -258,7 +252,7 @@ export const EntrepreneurDashboard: React.FC = () => {
         </div>
       </div>
 
-      {/* ── Week 3: Guided Tour ── */}
+      {/* Guided Tour */}
       <TourTriggerButton onClick={() => setTourOpen(true)} />
       <GuidedTour isOpen={tourOpen} onClose={() => setTourOpen(false)} />
     </div>
