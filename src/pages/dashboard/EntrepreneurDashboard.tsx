@@ -1,11 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { Users, Bell, Calendar, TrendingUp, AlertCircle, PlusCircle, Clock, ArrowRight } from 'lucide-react';
+import { Users, Bell, Calendar, TrendingUp, AlertCircle, PlusCircle, Clock, ArrowRight, Wallet } from 'lucide-react';
 import { Button } from '../../components/ui/Button';
 import { Card, CardBody, CardHeader } from '../../components/ui/Card';
 import { Badge } from '../../components/ui/Badge';
 import { CollaborationRequestCard } from '../../components/collaboration/CollaborationRequestCard';
 import { InvestorCard } from '../../components/investor/InvestorCard';
+import { WalletBalanceWidget } from '../../components/dashboard/WalletBalanceWidget';
+import { GuidedTour, TourTriggerButton } from '../../components/ui/Guidedtour';
 import { useAuth } from '../../context/AuthContext';
 import { CollaborationRequest } from '../../types';
 import { getRequestsForEntrepreneur } from '../../data/collaborationRequests';
@@ -31,7 +33,8 @@ function daysUntil(iso: string): string {
 export const EntrepreneurDashboard: React.FC = () => {
   const { user } = useAuth();
   const [collaborationRequests, setCollaborationRequests] = useState<CollaborationRequest[]>([]);
-  const [recommendedInvestors, setRecommendedInvestors] = useState(investors.slice(0, 3));
+  const [recommendedInvestors] = useState(investors.slice(0, 3));
+  const [tourOpen, setTourOpen] = useState(false);
   const { confirmedEvents, pendingEvents } = useEvents();
 
   useEffect(() => {
@@ -42,8 +45,8 @@ export const EntrepreneurDashboard: React.FC = () => {
   }, [user]);
 
   const handleRequestStatusUpdate = (requestId: string, status: 'accepted' | 'rejected') => {
-    setCollaborationRequests(prevRequests =>
-      prevRequests.map(req => req.id === requestId ? { ...req, status } : req)
+    setCollaborationRequests(prev =>
+      prev.map(req => req.id === requestId ? { ...req, status } : req)
     );
   };
 
@@ -51,7 +54,6 @@ export const EntrepreneurDashboard: React.FC = () => {
 
   const pendingRequests = collaborationRequests.filter(req => req.status === 'pending');
 
-  // Upcoming confirmed meetings (future only)
   const upcomingMeetings = confirmedEvents
     .filter(e => new Date(e.start) >= new Date())
     .sort((a, b) => new Date(a.start).getTime() - new Date(b.start).getTime())
@@ -64,9 +66,11 @@ export const EntrepreneurDashboard: React.FC = () => {
           <h1 className="text-2xl font-bold text-gray-900">Welcome, {user.name}</h1>
           <p className="text-gray-600">Here's what's happening with your startup today</p>
         </div>
-        <Link to="/investors">
-          <Button leftIcon={<PlusCircle size={18} />}>Find Investors</Button>
-        </Link>
+        <div className="flex gap-2">
+          <Link to="/investors">
+            <Button leftIcon={<PlusCircle size={18} />}>Find Investors</Button>
+          </Link>
+        </div>
       </div>
 
       {/* Summary cards */}
@@ -101,7 +105,6 @@ export const EntrepreneurDashboard: React.FC = () => {
           </CardBody>
         </Card>
 
-        {/* ── Updated: live meeting count from useEvents ── */}
         <Card className="bg-accent-50 border border-accent-100">
           <CardBody>
             <div className="flex items-center">
@@ -132,7 +135,7 @@ export const EntrepreneurDashboard: React.FC = () => {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Left: collaboration requests */}
+        {/* Left: collaboration requests + meetings */}
         <div className="lg:col-span-2 space-y-4">
           <Card>
             <CardHeader className="flex justify-between items-center">
@@ -164,7 +167,7 @@ export const EntrepreneurDashboard: React.FC = () => {
             </CardBody>
           </Card>
 
-          {/* ── NEW: Upcoming Confirmed Meetings ── */}
+          {/* Upcoming Confirmed Meetings */}
           <Card>
             <CardHeader className="flex justify-between items-center">
               <h2 className="text-lg font-medium text-gray-900">Upcoming Meetings</h2>
@@ -180,16 +183,13 @@ export const EntrepreneurDashboard: React.FC = () => {
                   </div>
                   <p className="text-gray-500 text-sm">No upcoming meetings</p>
                   <Link to="/calendar">
-                    <Button variant="outline" size="sm" className="mt-2">
-                      Schedule a Meeting
-                    </Button>
+                    <Button variant="outline" size="sm" className="mt-2">Schedule a Meeting</Button>
                   </Link>
                 </div>
               ) : (
                 <div className="space-y-2">
                   {upcomingMeetings.map((ev: CalendarEvent) => (
                     <div key={ev.id} className="flex items-center gap-3 p-3 bg-green-50 border border-green-100 rounded-xl">
-                      {/* Avatar */}
                       <div className="w-9 h-9 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white text-sm font-bold flex-shrink-0">
                         {(ev.requesterName || ev.title)[0].toUpperCase()}
                       </div>
@@ -215,8 +215,11 @@ export const EntrepreneurDashboard: React.FC = () => {
           </Card>
         </div>
 
-        {/* Right: recommended investors */}
+        {/* Right: wallet widget + investors + pending meetings */}
         <div className="space-y-4">
+          {/* ── Week 3: Wallet Widget ── */}
+          <WalletBalanceWidget />
+
           <Card>
             <CardHeader className="flex justify-between items-center">
               <h2 className="text-lg font-medium text-gray-900">Recommended Investors</h2>
@@ -231,7 +234,6 @@ export const EntrepreneurDashboard: React.FC = () => {
             </CardBody>
           </Card>
 
-          {/* ── NEW: Pending meeting requests quick view ── */}
           {pendingEvents.length > 0 && (
             <Card>
               <CardHeader className="flex justify-between items-center">
@@ -247,9 +249,7 @@ export const EntrepreneurDashboard: React.FC = () => {
                     </div>
                   ))}
                   <Link to="/calendar">
-                    <Button variant="outline" size="sm" className="w-full mt-1">
-                      Manage in Calendar
-                    </Button>
+                    <Button variant="outline" size="sm" className="w-full mt-1">Manage in Calendar</Button>
                   </Link>
                 </div>
               </CardBody>
@@ -257,6 +257,10 @@ export const EntrepreneurDashboard: React.FC = () => {
           )}
         </div>
       </div>
+
+      {/* ── Week 3: Guided Tour ── */}
+      <TourTriggerButton onClick={() => setTourOpen(true)} />
+      <GuidedTour isOpen={tourOpen} onClose={() => setTourOpen(false)} />
     </div>
   );
 };

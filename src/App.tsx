@@ -37,88 +37,103 @@ import MeetingCalendar from './components/calendar/Calendar';
 import VideoCallPage from './pages/videocall/VideoCallPage';
 import DocumentChamber from './pages/documents/DocumentChamber';
 
+// ── Week 3 - Payments & Security ─────────────────────────────────────────────
+import { WalletProvider } from './context/WalletContext';
+import PaymentsPage from './pages/payments/PaymentsPage';
+import { MultiStepLogin } from './pages/auth/MultiStepLogin';
+
 function App() {
   return (
     <AuthProvider>
-      <Router>
-        <Routes>
-          {/* Authentication Routes */}
-          <Route path="/login" element={<LoginPage />} />
-          <Route path="/register" element={<RegisterPage />} />
-          
-          {/* Dashboard Routes */}
-          <Route path="/dashboard" element={<DashboardLayout />}>
-            <Route path="entrepreneur" element={<EntrepreneurDashboard />} />
-            <Route path="investor" element={<InvestorDashboard />} />
-          </Route>
-          
-          {/* Profile Routes */}
-          <Route path="/profile" element={<DashboardLayout />}>
-            <Route path="entrepreneur/:id" element={<EntrepreneurProfile />} />
-            <Route path="investor/:id" element={<InvestorProfile />} />
-          </Route>
-          
-          {/* Feature Routes */}
-          <Route path="/investors" element={<DashboardLayout />}>
-            <Route index element={<InvestorsPage />} />
-          </Route>
-          
-          <Route path="/entrepreneurs" element={<DashboardLayout />}>
-            <Route index element={<EntrepreneursPage />} />
-          </Route>
-          
-          <Route path="/messages" element={<DashboardLayout />}>
-            <Route index element={<MessagesPage />} />
-          </Route>
-          
-          <Route path="/notifications" element={<DashboardLayout />}>
-            <Route index element={<NotificationsPage />} />
-          </Route>
-          
-          <Route path="/documents" element={<DashboardLayout />}>
-            <Route index element={<DocumentsPage />} />
-          </Route>
-          
-          <Route path="/settings" element={<DashboardLayout />}>
-            <Route index element={<SettingsPage />} />
-          </Route>
-          
-          <Route path="/help" element={<DashboardLayout />}>
-            <Route index element={<HelpPage />} />
-          </Route>
-          
-          <Route path="/deals" element={<DashboardLayout />}>
-            <Route index element={<DealsPage />} />
-          </Route>
+      <WalletProvider>
+        <Router>
+          <Routes>
+            {/* Authentication Routes */}
+            <Route path="/login" element={<LoginPage />} />
+            <Route path="/register" element={<RegisterPage />} />
 
-          {/* Chat Routes */}
-          <Route path="/chat" element={<DashboardLayout />}>
-            <Route index element={<ChatPage />} />
-            <Route path=":userId" element={<ChatPage />} />
-          </Route>
+            {/* Week 3 – Secure login (replaces or sits alongside /login) */}
+            <Route path="/secure-login" element={<MultiStepLogin />} />
 
-          {/* Calendar Route */}
-          <Route path="/calendar" element={<DashboardLayout />}>
-            <Route index element={<MeetingCalendar />} />
-          </Route>
-          
-          {/* Week 2 - Video Call */}
-          <Route path="/videocall" element={<DashboardLayout />}>
-            <Route index element={<VideoCallPage />} />
-          </Route>
+            {/* Dashboard Routes */}
+            <Route path="/dashboard" element={<DashboardLayout />}>
+              <Route path="entrepreneur" element={<EntrepreneurDashboard />} />
+              <Route path="investor" element={<InvestorDashboard />} />
+            </Route>
 
-          {/* Week 2 - Document Chamber */}
-          <Route path="/document-chamber" element={<DashboardLayout />}>
-            <Route index element={<DocumentChamber />} />
-          </Route>
+            {/* Profile Routes */}
+            <Route path="/profile" element={<DashboardLayout />}>
+              <Route path="entrepreneur/:id" element={<EntrepreneurProfile />} />
+              <Route path="investor/:id" element={<InvestorProfile />} />
+            </Route>
 
-          {/* Redirect root to login */}
-          <Route path="/" element={<Navigate to="/login" replace />} />
-          
-          {/* Catch all other routes and redirect to login */}
-          <Route path="*" element={<Navigate to="/login" replace />} />
-        </Routes>
-      </Router>
+            {/* Feature Routes */}
+            <Route path="/investors" element={<DashboardLayout />}>
+              <Route index element={<InvestorsPage />} />
+            </Route>
+
+            <Route path="/entrepreneurs" element={<DashboardLayout />}>
+              <Route index element={<EntrepreneursPage />} />
+            </Route>
+
+            <Route path="/messages" element={<DashboardLayout />}>
+              <Route index element={<MessagesPage />} />
+            </Route>
+
+            <Route path="/notifications" element={<DashboardLayout />}>
+              <Route index element={<NotificationsPage />} />
+            </Route>
+
+            <Route path="/documents" element={<DashboardLayout />}>
+              <Route index element={<DocumentsPage />} />
+            </Route>
+
+            <Route path="/settings" element={<DashboardLayout />}>
+              <Route index element={<SettingsPage />} />
+            </Route>
+
+            <Route path="/help" element={<DashboardLayout />}>
+              <Route index element={<HelpPage />} />
+            </Route>
+
+            <Route path="/deals" element={<DashboardLayout />}>
+              <Route index element={<DealsPage />} />
+            </Route>
+
+            {/* Chat Routes */}
+            <Route path="/chat" element={<DashboardLayout />}>
+              <Route index element={<ChatPage />} />
+              <Route path=":userId" element={<ChatPage />} />
+            </Route>
+
+            {/* Calendar Route */}
+            <Route path="/calendar" element={<DashboardLayout />}>
+              <Route index element={<MeetingCalendar />} />
+            </Route>
+
+            {/* Week 2 - Video Call */}
+            <Route path="/videocall" element={<DashboardLayout />}>
+              <Route index element={<VideoCallPage />} />
+            </Route>
+
+            {/* Week 2 - Document Chamber */}
+            <Route path="/document-chamber" element={<DashboardLayout />}>
+              <Route index element={<DocumentChamber />} />
+            </Route>
+
+            {/* ── Week 3 - Payments ── */}
+            <Route path="/payments" element={<DashboardLayout />}>
+              <Route index element={<PaymentsPage />} />
+            </Route>
+
+            {/* Redirect root to login */}
+            <Route path="/" element={<Navigate to="/login" replace />} />
+
+            {/* Catch all */}
+            <Route path="*" element={<Navigate to="/login" replace />} />
+          </Routes>
+        </Router>
+      </WalletProvider>
     </AuthProvider>
   );
 }
